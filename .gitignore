@@ -2,3 +2,5 @@ originales/
 .DS_Store
 __pycache__/
 .claude/
+.impeccable/
+.taste-skill/

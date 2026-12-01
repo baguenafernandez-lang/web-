@@ -12,7 +12,7 @@ Las fotos originales van en originales/ (no se suben a GitHub, solo las optimiza
 import html, json, os, subprocess, sys, urllib.parse
 
 # ---------------------------------------------------------------- CONFIGURACIÓN
-BASE_URL = "https://baguenafernandez-lang.github.io/baaaguenaaa"  # cambia al usar dominio propio
+BASE_URL = "https://baguenafernandez-lang.github.io/web-"  # cambia al usar dominio propio
 NAME = "Álvaro Bàguena"
 EMAIL = "baguenafernandez@gmail.com"
 PHONE = "+34 601 758 935"
@@ -180,10 +180,23 @@ def img_tag(item, sizes="(max-width: 700px) 100vw, 50vw", eager=False, cls=""):
 
 
 def gallery(items, name, cls="gallery"):
+    """Rejilla regular. La primera foto se agranda lo justo para que ninguna fila quede a medias
+    (3 columnas en ordenador, 2 en móvil)."""
+    n = len(items)
+    cols = 3
+    first = []
+    if n % cols == 2:
+        first.append("span-d2")
+    elif n % cols == 1 and n > 1:
+        first.append("span-d3")
+    if n % 2 == 1:
+        first.append("span-m2")
     out = [f'<div class="{cls}" data-gallery="{name}">']
-    for it in items:
+    for k, it in enumerate(items):
         big = asset(f"img/{it[1]}-1600.jpg")
-        out.append(f'<a class="gallery-item" href="{big}" data-lightbox>{img_tag(it, "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw")}</a>')
+        extra = (" " + " ".join(first)) if k == 0 and first else ""
+        # Las fotos se recortan para llenar la casilla: se pide una versión más ancha que la casilla
+        out.append(f'<a class="gallery-item{extra}" href="{big}" data-lightbox>{img_tag(it, "(max-width: 900px) 100vw, 55vw")}</a>')
     out.append("</div>")
     return "\n".join(out)
 
@@ -267,10 +280,9 @@ def footer():
 </footer>
 <a class="wa-float" href="{whatsapp_link()}" target="_blank" rel="noopener" aria-label="{T("Escríbeme por WhatsApp", "Escriu-me per WhatsApp")}"><i class="bi bi-whatsapp"></i></a>
 <dialog class="lightbox" aria-label="{T("Visor de fotos", "Visor de fotos")}">
-  <button class="lb-close" aria-label="{T("Cerrar", "Tancar")}">×</button>
-  <button class="lb-prev" aria-label="{T("Anterior", "Anterior")}">‹</button>
-  <img alt="">
-  <button class="lb-next" aria-label="{T("Siguiente", "Següent")}">›</button>
+  <button class="lb-close" aria-label="{T("Cerrar", "Tancar")}"><i class="bi bi-x-lg"></i></button>
+  <button class="lb-prev" aria-label="{T("Anterior", "Anterior")}"><i class="bi bi-chevron-left"></i></button>
+  <button class="lb-next" aria-label="{T("Siguiente", "Següent")}"><i class="bi bi-chevron-right"></i></button>
   <p class="lb-caption"></p>
 </dialog>'''
 
@@ -301,21 +313,21 @@ def contact_form(preselect=None, title=True):
   <input type="hidden" name="idioma" value="{LANG}">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="field-row">
-    <label class="field"><span>{T("Nombre", "Nom")} *</span><input name="nombre" autocomplete="name" required></label>
-    <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
+    <label class="field"><span>{T("Nombre", "Nom")} *</span><input name="nombre" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
+    <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" required></label>
   </div>
   <div class="field-row">
-    <label class="field"><span>{T("Teléfono", "Telèfon")}</span><input type="tel" name="telefono" autocomplete="tel"></label>
+    <label class="field"><span>{T("Teléfono", "Telèfon")}</span><input type="tel" name="telefono" autocomplete="tel" inputmode="tel" enterkeyhint="next"></label>
     <label class="field"><span>{T("¿Qué necesitas?", "Què necessites?")} *</span><select name="servicio" required>{opts}</select></label>
   </div>
   <div class="field-row">
     <label class="field"><span>{T("Fecha (si la sabes)", "Data (si la saps)")}</span><input type="date" name="fecha"></label>
-    <label class="field"><span>{T("Lugar", "Lloc")}</span><input name="lugar" placeholder="{T("Ej.: Valencia, Paterna…", "Ex.: València, Paterna…")}"></label>
+    <label class="field"><span>{T("Lugar", "Lloc")}</span><input name="lugar" enterkeyhint="next" placeholder="{T("Ej.: Valencia, Paterna…", "Ex.: València, Paterna…")}"></label>
   </div>
   <label class="field"><span>{T("Cuéntame un poco más", "Explica'm una mica més")} *</span><textarea name="mensaje" rows="4" required placeholder="{T("Tipo de evento, número de personas, qué te gustaría conseguir…", "Tipus d'esdeveniment, nombre de persones, què t'agradaria aconseguir…")}"></textarea></label>
   <label class="check"><input type="checkbox" name="privacidad" value="aceptada" required><span>{T("He leído y acepto la", "He llegit i accepte la")} <a href="{href("privacidad")}" target="_blank">{T("política de privacidad", "política de privacitat")}</a>.</span></label>
-  <button class="btn btn-primary btn-lg" type="submit">{T("Pedir presupuesto sin compromiso", "Demanar pressupost sense compromís")}</button>
-  <p class="form-note"><i class="bi bi-clock"></i> {T("Respondo en menos de 24 h.", "Responc en menys de 24 h.")} <a href="{whatsapp_link()}" target="_blank" rel="noopener">{T("¿Prefieres WhatsApp?", "Prefereixes WhatsApp?")}</a></p>
+  <button class="btn btn-primary btn-lg" type="submit">{T("Pedir presupuesto", "Demanar pressupost")}</button>
+  <p class="form-note"><i class="bi bi-clock"></i> {T("Sin compromiso. Respondo en menos de 24 h.", "Sense compromís. Responc en menys de 24 h.")} <a href="{whatsapp_link()}" target="_blank" rel="noopener">{T("¿Prefieres WhatsApp?", "Prefereixes WhatsApp?")}</a></p>
   <p class="form-error" role="alert" hidden>{T("No se ha podido enviar. Escríbeme a", "No s'ha pogut enviar. Escriu-me a")} <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </form>'''
 
@@ -328,14 +340,9 @@ def cta_section(preselect=None, heading=None, lead=None):
 <section class="section cta" id="presupuesto">
   <div class="wrap cta-grid">
     <div>
-      <p class="eyebrow">{T("Presupuesto en 24 h", "Pressupost en 24 h")}</p>
       <h2>{heading}</h2>
       <p class="lead">{lead}</p>
-      <ul class="ticks">
-        <li>{T("Respuesta personal en menos de 24 h", "Resposta personal en menys de 24 h")}</li>
-        <li>{T("Propuesta clara, sin letra pequeña", "Proposta clara, sense lletra menuda")}</li>
-        <li>{T("Valencia y alrededores, y desplazamientos", "València i rodalia, i desplaçaments")}</li>
-      </ul>
+      {steps()}
     </div>
     {contact_form(preselect)}
   </div>
@@ -343,29 +350,23 @@ def cta_section(preselect=None, heading=None, lead=None):
 
 
 def steps():
+    """Cómo trabajo: tres pasos en orden (el orden importa, por eso van numerados)."""
     data = [
         (T("Cuéntame", "Explica'm"), T("Rellena el formulario o escríbeme por WhatsApp: fecha, lugar y qué tienes en mente.", "Ompli el formulari o escriu-me per WhatsApp: data, lloc i què tens en ment.")),
-        (T("Propuesta", "Proposta"), T("En menos de 24 h te envío una propuesta adaptada a lo que necesitas, con precio cerrado.", "En menys de 24 h t'envie una proposta adaptada al que necessites, amb preu tancat.")),
+        (T("Propuesta en 24 h", "Proposta en 24 h"), T("Te envío una propuesta adaptada a lo que necesitas, con precio cerrado.", "T'envie una proposta adaptada al que necessites, amb preu tancat.")),
         (T("Sesión y entrega", "Sessió i lliurament"), T("Hago las fotos y te entrego una galería online con la selección editada, lista para compartir.", "Faig les fotos i et lliure una galeria en línia amb la selecció editada, preparada per a compartir.")),
     ]
-    items = "".join(f'<li><span class="step-n">0{i+1}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(data))
-    return f'''
-<section class="section">
-  <div class="wrap">
-    <p class="eyebrow">{T("Cómo trabajo", "Com treballe")}</p>
-    <h2>{T("Tres pasos, sin complicaciones", "Tres passos, sense complicacions")}</h2>
-    <ol class="steps">{items}</ol>
-  </div>
-</section>'''
+    items = "".join(f'<li><p class="step-t">{t}</p><p>{d}</p></li>' for t, d in data)
+    return f'''<ol class="steps" aria-label="{T("Cómo trabajo", "Com treballe")}">{items}</ol>'''
 
 
 def clients_strip():
     logos = "".join(
         f'<li><img src="{asset("img/" + slug + ".png")}" alt="{name}" loading="lazy"></li>' for _s, slug, name in CLIENTS)
     return f'''
-<section class="clients" aria-label="{T("Han confiado en mí", "Han confiat en mi")}">
+<section class="clients">
   <div class="wrap">
-    <p class="eyebrow center">{T("Han confiado en mi trabajo", "Han confiat en el meu treball")}</p>
+    <p class="clients-title">{T("Han confiado en mi trabajo", "Han confiat en el meu treball")}</p>
     <ul class="logos">{logos}</ul>
   </div>
 </section>'''
@@ -376,7 +377,6 @@ def faq_section(items, title=None):
     return f'''
 <section class="section">
   <div class="wrap narrow">
-    <p class="eyebrow">FAQ</p>
     <h2>{title or T("Preguntas frecuentes", "Preguntes freqüents")}</h2>
     <div class="faq">{det}</div>
   </div>
@@ -426,7 +426,7 @@ def layout(page, title, description, body, schemas=(), noindex=False, og_image="
 <html lang="{"es" if LANG == "es" else "ca"}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add("js")</script>
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
@@ -448,7 +448,7 @@ def layout(page, title, description, body, schemas=(), noindex=False, og_image="
 <link rel="apple-touch-icon" href="{asset("img/apple-touch-icon.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="{asset("assets/site.css")}">
 {ld}
@@ -493,14 +493,13 @@ def page_home():
     body = f'''
 <section class="hero">
   <div class="hero-media" aria-hidden="false">
-    <a href="{href("deporte")}" class="hero-half">{img_tag(hero_l, "50vw", eager=True)}<span class="hero-tag">{T("Deporte", "Esport")} <i class="bi bi-arrow-right"></i></span></a>
-    <a href="{href("eventos")}" class="hero-half">{img_tag(hero_r, "50vw", eager=True)}<span class="hero-tag">{T("Eventos", "Esdeveniments")} <i class="bi bi-arrow-right"></i></span></a>
+    <a href="{href("deporte")}" class="hero-half">{img_tag(hero_l, "(max-width: 700px) 230vw, 90vw", eager=True)}<span class="hero-tag">{T("Deporte", "Esport")} <i class="bi bi-arrow-right"></i></span></a>
+    <a href="{href("eventos")}" class="hero-half">{img_tag(hero_r, "(max-width: 700px) 230vw, 90vw", eager=True)}<span class="hero-tag">{T("Eventos", "Esdeveniments")} <i class="bi bi-arrow-right"></i></span></a>
   </div>
   <div class="hero-copy wrap">
-    <p class="eyebrow">{T("Deporte y eventos", "Esport i esdeveniments")}</p>
     <h1>{T("Fotógrafo en Valencia", "Fotògraf a València")}</h1>
-    <p class="lead">{T("Capturo el momento exacto: el gesto, la tensión y la emoción que no se repiten. En un partido, en una boda, en plena mascletà o en primera fila de un concierto.",
-                         "Capture el moment exacte: el gest, la tensió i l'emoció que no es repeteixen. En un partit, en una boda, en plena mascletà o en primera fila d'un concert.")}</p>
+    <p class="lead">{T("Fotografía deportiva y de eventos. Capturo el momento exacto en un partido, en una boda, en plena mascletà o en primera fila de un concierto.",
+                         "Fotografia esportiva i d'esdeveniments. Capture el moment exacte en un partit, en una boda, en plena mascletà o en primera fila d'un concert.")}</p>
     <div class="actions">
       <a class="btn btn-primary btn-lg" href="{href("contacto")}">{T("Pide presupuesto", "Demana pressupost")}</a>
       <a class="btn btn-ghost btn-lg" href="#trabajos">{T("Ver trabajos", "Veure treballs")}</a>
@@ -511,7 +510,6 @@ def page_home():
 {clients_strip()}
 <section class="section" id="servicios">
   <div class="wrap">
-    <p class="eyebrow">{T("Servicios", "Serveis")}</p>
     <h2>{T("¿Qué quieres que fotografíe?", "Què vols que fotografie?")}</h2>
     <div class="services">
       <a class="service-card" href="{href("deporte")}">
@@ -537,17 +535,14 @@ def page_home():
 </section>
 <section class="section" id="trabajos">
   <div class="wrap">
-    <p class="eyebrow">{T("Trabajos seleccionados", "Treballs seleccionats")}</p>
-    <h2>{T("Momentos que no se repiten", "Moments que no es repeteixen")}</h2>
+    <h2>{T("Trabajos recientes", "Treballs recents")}</h2>
     {gallery(selected, "home")}
   </div>
 </section>
-{steps()}
 <section class="section about" id="sobre-mi">
   <div class="wrap about-grid">
     <img src="{asset("img/alvaro-baguena.jpg")}" alt="{T("Retrato de Álvaro Bàguena, fotógrafo en Valencia", "Retrat d'Álvaro Bàguena, fotògraf a València")}" width="778" height="900" loading="lazy" class="about-img">
     <div>
-      <p class="eyebrow">{T("Sobre mí", "Sobre mi")}</p>
       <h2>{T("Hola, soy Álvaro", "Hola, soc Álvaro")}</h2>
       <p class="lead">{T("Fotógrafo y diseñador gráfico en Valencia. Antes de la cámara iba para biólogo: de ahí viene mi manera de mirar, con paciencia y atención al detalle.",
                          "Fotògraf i dissenyador gràfic a València. Abans de la càmera anava per a biòleg: d'ací ve la meua manera de mirar, amb paciència i atenció al detall.")}</p>
@@ -571,7 +566,7 @@ def service_page(page, key, h1, lead, hero_item, audiences, gallery_html, faq, t
     aud = "".join(f'<li><i class="bi {ic}"></i><h3>{t}</h3><p>{d}</p></li>' for ic, t, d in audiences)
     body = f'''
 <section class="page-hero">
-  {img_tag(hero_item, "100vw", eager=True, cls="page-hero-img")}
+  {img_tag(hero_item, "(max-width: 700px) 260vw, 100vw", eager=True, cls="page-hero-img")}
   <div class="wrap page-hero-copy">
     <nav class="crumbs" aria-label="{T("Ruta", "Ruta")}"><a href="{href("home")}">{T("Inicio", "Inici")}</a> / <span>{svc_name}</span></nav>
     <h1>{h1}</h1>
@@ -584,14 +579,12 @@ def service_page(page, key, h1, lead, hero_item, audiences, gallery_html, faq, t
 </section>
 <section class="section">
   <div class="wrap">
-    <p class="eyebrow">{T("Para quién", "Per a qui")}</p>
     <h2>{T("¿En qué te puedo ayudar?", "En què et puc ajudar?")}</h2>
     <ul class="audiences">{aud}</ul>
   </div>
 </section>
 {gallery_html}
 {extra}
-{steps()}
 {faq_section(faq)}
 {cta_section(key)}
 '''
@@ -625,7 +618,6 @@ def page_deporte():
     gal = f'''
 <section class="section">
   <div class="wrap">
-    <p class="eyebrow">Portfolio</p>
     <h2>{T("Baloncesto, fútbol, esgrima y más", "Bàsquet, futbol, esgrima i més")}</h2>
     {gallery(SPORT, "deporte")}
   </div>
@@ -673,17 +665,15 @@ def page_eventos():
 <div class="wrap"><nav class="chips" aria-label="{T("Tipos de evento", "Tipus d'esdeveniment")}">{chips}</nav></div>
 <section class="section" id="bodas">
   <div class="wrap">
-    <p class="eyebrow">{T("Bodas", "Bodes")}</p>
     <h2>{T("Fotógrafo de bodas en Valencia", "Fotògraf de bodes a València")}</h2>
     <p class="lead narrow-text">{T("Una boda real en un jardín mediterráneo, de la ceremonia a la última canción: así es como cuento un día entero.", "Una boda real en un jardí mediterrani, de la cerimònia a l'última cançó: així és com conte un dia sencer.")}</p>
     {gallery(WEDDING, "boda")}
-    <a class="btn btn-primary" href="{href("contacto")}?servicio=boda">{T("Consultar disponibilidad para mi boda", "Consultar disponibilitat per a la meua boda")}</a>
+    <a class="btn btn-primary btn-lg" href="{href("contacto")}?servicio=boda">{T("Consultar disponibilidad para mi boda", "Consultar disponibilitat per a la meua boda")}</a>
   </div>
 </section>
 <section class="section" id="fallas">
   <div class="wrap feature">
     <div>
-      <p class="eyebrow">{T("Fallas", "Falles")}</p>
       <h2>{T("Fotógrafo de fallas en Valencia", "Fotògraf de falles a València")}</h2>
       <p class="lead">{T("La pólvora, el monumento, la ofrenda y la emoción de la cremà. Fotos para que la comisión recuerde su año fallero y tenga material para el llibret y las redes.",
                          "La pólvora, el monument, l'ofrena i l'emoció de la cremà. Fotos perquè la comissió recorde el seu any faller i tinga material per al llibret i les xarxes.")}</p>
@@ -692,25 +682,23 @@ def page_eventos():
         <li>{T("Fotos para el llibret y las redes de la falla", "Fotos per al llibret i les xarxes de la falla")}</li>
         <li>{T("Retratos de falleras, falleros y comisión", "Retrats de falleres, fallers i comissió")}</li>
       </ul>
-      <a class="btn btn-primary" href="{href("contacto")}?servicio=fallas">{T("Pedir presupuesto para mi falla", "Demanar pressupost per a la meua falla")}</a>
+      <a class="btn btn-primary btn-lg" href="{href("contacto")}?servicio=fallas">{T("Pedir presupuesto para mi falla", "Demanar pressupost per a la meua falla")}</a>
     </div>
   </div>
 </section>
 <section class="section" id="conciertos">
   <div class="wrap">
-    <p class="eyebrow">{T("Conciertos", "Concerts")}</p>
-    <h2>{T("Luz de escenario y energía en directo", "Llum d'escenari i energia en directe")}</h2>
+    <h2>{T("Fotografía de conciertos", "Fotografia de concerts")}</h2>
     {gallery(EVENTS, "conciertos", "gallery gallery-3")}
   </div>
 </section>
 <section class="section" id="fiestas">
   <div class="wrap feature">
     <div>
-      <p class="eyebrow">{T("Fiestas y celebraciones", "Festes i celebracions")}</p>
-      <h2>{T("Fiestas que merecen recordarse", "Festes que mereixen recordar-se")}</h2>
+      <h2>{T("Fiestas y celebraciones", "Festes i celebracions")}</h2>
       <p class="lead">{T("Fiestas populares, cumpleaños, comuniones o la cena de empresa: me muevo entre la gente sin que se note y capto el ambiente tal y como fue.",
                          "Festes populars, aniversaris, comunions o el sopar d'empresa: em moc entre la gent sense que es note i capte l'ambient tal com va ser.")}</p>
-      <a class="btn btn-primary" href="{href("contacto")}?servicio=fiesta">{T("Contar mi celebración", "Explicar la meua celebració")}</a>
+      <a class="btn btn-primary btn-lg" href="{href("contacto")}?servicio=fiesta">{T("Contar mi celebración", "Explicar la meua celebració")}</a>
     </div>
   </div>
 </section>'''
@@ -731,7 +719,6 @@ def page_contacto():
 <section class="section page-top">
   <div class="wrap cta-grid">
     <div>
-      <p class="eyebrow">{T("Contacto", "Contacte")}</p>
       <h1>{T("Cuéntame tu proyecto", "Explica'm el teu projecte")}</h1>
       <p class="lead">{T("Rellena el formulario y te respondo en menos de 24 h con una propuesta a medida. Si lo prefieres, escríbeme directamente.",
                          "Ompli el formulari i et responc en menys de 24 h amb una proposta a mida. Si ho prefereixes, escriu-me directament.")}</p>
@@ -741,11 +728,11 @@ def page_contacto():
         <li><a href="{INSTAGRAM}" target="_blank" rel="noopener"><i class="bi bi-instagram"></i><span><strong>Instagram</strong>@baaaguena</span></a></li>
         <li><span class="nolink"><i class="bi bi-geo-alt"></i><span><strong>{T("Zona", "Zona")}</strong>{T("Valencia y alrededores · desplazamientos", "València i rodalia · desplaçaments")}</span></span></li>
       </ul>
+      {steps()}
     </div>
     {contact_form()}
   </div>
 </section>
-{steps()}
 '''
     return layout("contacto", T("Contacto y presupuesto · Álvaro Bàguena, fotógrafo en Valencia", "Contacte i pressupost · Álvaro Bàguena, fotògraf a València"),
                   T("Pide presupuesto para fotografía deportiva o de eventos en Valencia: bodas, fallas, conciertos y fiestas. Respuesta en menos de 24 h por email o WhatsApp.",
@@ -814,7 +801,7 @@ def page_privacidad():
 def page_404():
     return f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Álvaro Bàguena</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..800&family=Figtree:wght@400;500&display=swap">
 <link rel="stylesheet" href="{BASE_URL}/assets/site.css"><link rel="icon" href="{BASE_URL}/img/logo.png"></head>
 <body><main class="section page-top"><div class="wrap narrow center">
 <img src="{BASE_URL}/img/logo.png" alt="" width="72" height="83">

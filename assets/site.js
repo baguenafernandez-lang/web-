@@ -6,14 +6,26 @@ const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
   const btn = document.querySelector(".nav-toggle");
   const nav = document.getElementById("nav");
   if (!btn || !nav) return;
-  btn.addEventListener("click", () => {
-    const open = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", String(!open));
-    nav.classList.toggle("open", !open);
-  });
-  nav.addEventListener("click", (e) => {
-    if (e.target.closest("a")) { btn.setAttribute("aria-expanded", "false"); nav.classList.remove("open"); }
-  });
+  const set = (open) => {
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? btn.dataset.close : btn.dataset.open);
+    nav.classList.toggle("open", open);
+  };
+  btn.dataset.open = btn.getAttribute("aria-label");
+  btn.dataset.close = document.documentElement.lang === "ca" ? "Tancar menú" : "Cerrar menú";
+  btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+})();
+
+// Cabecera más sólida al bajar
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  let ticking = false;
+  const update = () => { ticking = false; header.classList.toggle("scrolled", scrollY > 12); };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 })();
 
 // Preseleccionar servicio con ?servicio=boda|deporte|fallas|concierto|fiesta
@@ -50,81 +62,16 @@ document.querySelectorAll("form[data-ajax]").forEach((form) => {
   });
 });
 
-// Aparición escalonada al hacer scroll
-(() => {
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-  const groups = [
-    ".section .eyebrow", ".section h2", ".section .lead", ".about-grid > div > p", ".about-grid .btn",
-    ".service-card", ".gallery-item", ".steps li", ".audiences li", ".faq details",
-    ".feature", ".form", ".about-img", ".logos li", ".ticks li", ".contact-list li", ".chips a",
-    ".section > .wrap > .btn", ".footer-grid > div",
-  ];
-  const els = [...document.querySelectorAll(groups.join(","))];
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      io.unobserve(en.target);
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-
-  els.forEach((el) => {
-    // Lo que ya se ve al cargar no se esconde (evita parpadeos)
-    if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
-    // Retraso escalonado entre hermanos (galería, tarjetas, pasos…)
-    const sibs = [...el.parentElement.children].filter((c) => c.tagName === el.tagName);
-    const i = sibs.indexOf(el);
-    const step = el.classList.contains("gallery-item") ? 0.07 : 0.09;
-    el.style.setProperty("--d", `${Math.min(i % 6, 5) * step}s`);
-    // Se oculta al instante (sin transición) y luego se reactiva la transición
-    el.classList.add("rv", "rv-set");
-    void getComputedStyle(el).opacity;
-    el.classList.remove("rv-set");
-    // Al terminar, se quita la clase para que vuelvan los hovers normales
-    el.addEventListener("transitionend", function done(ev) {
-      if (ev.target !== el || ev.propertyName !== "transform") return;
-      el.classList.remove("rv", "in");
-      el.style.removeProperty("--d");
-      el.removeEventListener("transitionend", done);
-    });
-    io.observe(el);
-  });
-})();
-
-// Parallax suave en las portadas + cabecera al hacer scroll
-(() => {
-  const header = document.querySelector(".site-header");
-  const hero = document.querySelector(".hero, .page-hero");
-  const media = hero && hero.querySelector(".hero-media, .page-hero-img");
-  const copy = hero && hero.querySelector(".hero-copy, .page-hero-copy");
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    const y = scrollY;
-    header && header.classList.toggle("scrolled", y > 12);
-    if (reduceMotion || !hero) return;
-    const h = hero.offsetHeight;
-    if (y > h) return;
-    const p = y / h;
-    if (media) media.style.transform = `translate3d(0, ${y * 0.35}px, 0)` + (media.tagName === "IMG" ? " scale(1.04)" : "");
-    if (copy) {
-      copy.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
-      copy.style.opacity = String(Math.max(0, 1 - p * 1.4));
-    }
-  };
-  addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-})();
-
-// Visor de fotos (se amplía desde la miniatura)
+// Visor de fotos: se abre desde la miniatura y vuelve a ella al cerrar; en táctil la foto sigue al dedo
 (() => {
   const dlg = document.querySelector("dialog.lightbox");
   if (!dlg || !dlg.showModal) return;
-  const img = dlg.querySelector("img");
+  // La etiqueta de la foto se crea al cargar (sin src vacío en el HTML)
+  const img = dlg.querySelector("img") || dlg.insertBefore(Object.assign(document.createElement("img"), { alt: "" }), dlg.querySelector(".lb-next"));
   const cap = dlg.querySelector(".lb-caption");
-  let items = [], i = 0;
+  let items = [], i = 0, opener = null;
+
+  const thumbOf = (a) => a.querySelector("img");
 
   const fit = (thumb) => {
     const r = thumb.naturalWidth / thumb.naturalHeight || 1.5;
@@ -135,8 +82,8 @@ document.querySelectorAll("form[data-ajax]").forEach((form) => {
   };
 
   const load = (a) => {
-    const t = a.querySelector("img");
-    img.src = t.currentSrc || t.src; // primero la miniatura (instantánea)
+    const t = thumbOf(a);
+    img.src = t.currentSrc || t.src; // primero la miniatura (instantánea), luego la grande
     img.alt = t.alt;
     cap.textContent = t.alt;
     fit(t);
@@ -145,44 +92,61 @@ document.querySelectorAll("form[data-ajax]").forEach((form) => {
     big.src = a.href;
   };
 
+  // Transformación que lleva la foto grande al sitio de la miniatura
+  const toThumb = (thumb) => {
+    const a = thumb.getBoundingClientRect();
+    const b = img.getBoundingClientRect();
+    if (!a.width || !b.width) return null;
+    const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+    const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+    const s = Math.max(a.width / b.width, a.height / b.height);
+    return `translate(${dx}px, ${dy}px) scale(${s})`;
+  };
+  const visible = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+
   const show = (n, dir = 0) => {
     i = (n + items.length) % items.length;
     load(items[i]);
     if (dir && !reduceMotion) {
-      img.animate([{ opacity: 0, transform: `translateX(${dir * 40}px)` }, { opacity: 1, transform: "none" }],
-        { duration: 450, easing: EASE });
+      img.animate([{ opacity: 0, transform: `translateX(${dir * 48}px)` }, { opacity: 1, transform: "none" }],
+        { duration: 420, easing: EASE });
     }
-  };
-
-  const zoomFrom = (thumb) => {
-    if (reduceMotion) return;
-    const a = thumb.getBoundingClientRect();
-    const b = img.getBoundingClientRect();
-    if (!a.width || !b.width) return;
-    const dx = a.left + a.width / 2 - (b.left + b.width / 2);
-    const dy = a.top + a.height / 2 - (b.top + b.height / 2);
-    const s = Math.max(a.width / b.width, a.height / b.height);
-    img.animate([
-      { transform: `translate(${dx}px, ${dy}px) scale(${s})`, borderRadius: "10px" },
-      { transform: "none", borderRadius: "6px" },
-    ], { duration: 650, easing: EASE });
   };
 
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-lightbox]");
     if (!a) return;
     e.preventDefault();
+    opener = a;
     items = [...a.closest("[data-gallery]").querySelectorAll("a[data-lightbox]")];
     show(items.indexOf(a));
     dlg.showModal();
-    zoomFrom(a.querySelector("img"));
+    if (reduceMotion) return;
+    const from = toThumb(thumbOf(a));
+    if (from) img.animate([{ transform: from, borderRadius: "10px" }, { transform: "none", borderRadius: "6px" }], { duration: 560, easing: EASE });
   });
 
+  // Cierre por el mismo camino: vuelve a la miniatura de la foto que se está viendo
   const close = () => {
-    if (reduceMotion || dlg.classList.contains("closing")) { dlg.close(); return; }
+    if (dlg.classList.contains("closing")) return;
+    const thumb = items[i] && thumbOf(items[i]);
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      dlg.classList.remove("closing");
+      dlg.close();
+      (items[i] || opener)?.focus({ preventScroll: true });
+    };
+    if (reduceMotion) { done(); return; }
     dlg.classList.add("closing");
-    img.animate([{ transform: "none", opacity: 1 }, { transform: "scale(0.94)", opacity: 0 }],
-      { duration: 280, easing: "ease-in" }).onfinish = () => { dlg.classList.remove("closing"); dlg.close(); };
+    const to = thumb && visible(thumb) ? toThumb(thumb) : null;
+    const frames = to
+      ? [{ transform: img.style.transform || "none" }, { transform: to, borderRadius: "10px" }]
+      : [{ transform: img.style.transform || "none", opacity: 1 }, { transform: "scale(0.94)", opacity: 0 }];
+    const ms = to ? 420 : 260;
+    img.animate(frames, { duration: ms, easing: to ? EASE : "ease-in", fill: "forwards" }).onfinish = done;
+    setTimeout(done, ms + 200); // por si el navegador pausa las animaciones (pestaña en segundo plano)
   };
 
   dlg.querySelector(".lb-close").addEventListener("click", close);
@@ -194,14 +158,48 @@ document.querySelectorAll("form[data-ajax]").forEach((form) => {
     if (e.key === "ArrowRight") show(i + 1, 1);
     if (e.key === "ArrowLeft") show(i - 1, -1);
   });
-  let x0 = null;
-  dlg.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  dlg.addEventListener("touchend", (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1, dx < 0 ? 1 : -1);
-    x0 = null;
+
+  // Arrastre: la foto sigue al dedo 1:1; al soltar se proyecta la inercia para decidir si cambia de foto
+  let drag = null;
+  const project = (v) => (v / 1000) * 0.99 / (1 - 0.99);
+  img.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    img.setPointerCapture(e.pointerId);
+    drag = { x0: e.clientX, y0: e.clientY, dx: 0, dy: 0, hist: [[e.clientX, e.clientY, e.timeStamp]] };
   });
-  addEventListener("resize", () => { if (dlg.open && items[i]) fit(items[i].querySelector("img")); });
-  dlg.addEventListener("close", () => { img.removeAttribute("src"); });
+  img.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x0;
+    drag.dy = e.clientY - drag.y0;
+    drag.hist.push([e.clientX, e.clientY, e.timeStamp]);
+    if (drag.hist.length > 5) drag.hist.shift();
+    const down = Math.max(0, drag.dy);
+    if (Math.abs(drag.dx) > Math.abs(drag.dy)) img.style.transform = `translateX(${drag.dx}px)`;
+    else img.style.transform = `translateY(${down}px) scale(${1 - Math.min(down / 1600, 0.15)})`;
+  });
+  const release = (e) => {
+    if (!drag) return;
+    const [x1, y1, t1] = drag.hist[0];
+    const dt = Math.max(16, e.timeStamp - t1);
+    const vx = ((e.clientX - x1) / dt) * 1000, vy = ((e.clientY - y1) / dt) * 1000;
+    const horizontal = Math.abs(drag.dx) > Math.abs(drag.dy);
+    const px = drag.dx + project(vx), py = drag.dy + project(vy);
+    const current = img.style.transform;
+    const moved = Math.hypot(drag.dx, drag.dy) > 8;
+    drag = null;
+    if (!moved) { img.style.transform = ""; return; }
+    if (!horizontal && py > innerHeight * 0.2) { close(); return; } // cierra desde donde está la foto
+    img.style.transform = "";
+    if (horizontal && Math.abs(px) > innerWidth * 0.25) { show(px < 0 ? i + 1 : i - 1, px < 0 ? 1 : -1); return; }
+    if (!reduceMotion) img.animate([{ transform: current }, { transform: "none" }], { duration: 380, easing: EASE });
+  };
+  img.addEventListener("pointerup", release);
+  img.addEventListener("pointercancel", release);
+
+  addEventListener("resize", () => { if (dlg.open && items[i]) fit(thumbOf(items[i])); });
+  dlg.addEventListener("close", () => {
+    img.getAnimations().forEach((a) => a.cancel());
+    img.removeAttribute("src");
+    img.style.transform = "";
+  });
 })();
