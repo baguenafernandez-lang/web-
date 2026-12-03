@@ -110,7 +110,7 @@ CASTELLS = [
     (C + "B14A4280.JPG", "deporte/castells-abrazo", "Castelleras abrazándose tras completar el castillo", "Castelleres abraçant-se després de completar el castell"),
     (C + "B14A4432.JPG", "deporte/castells-tronco", "Castellers subiendo por el tronco del castillo", "Castellers pujant pel tronc del castell"),
     (C + "B14A4303.JPG", "deporte/castells-emocion", "Castellers emocionados abrazándose", "Castellers emocionats abraçant-se"),
-    (C + "B14A4289.JPG", "deporte/castells-pañuelo", "Casteller con pañuelo rojo en plena pinya", "Casteller amb mocador roig en plena pinya"),
+    (C + "B14A4289.JPG", "deporte/castells-panuelo", "Casteller con pañuelo rojo en plena pinya", "Casteller amb mocador roig en plena pinya"),
     (C + "B14A4402-3.JPG", "deporte/castells-levantan", "Castellers levantando a un compañero para celebrar", "Castellers alçant un company per a celebrar"),
     (C + "IMG_6179.JPG", "deporte/castells-trepa", "Castellera trepando entre sus compañeros", "Castellera enfilant-se entre els seus companys"),
     (C + "B14A4429-3.JPG", "deporte/castells-concurso", "Colla celebrando un castillo en el concurso", "Colla celebrant un castell al concurs"),
