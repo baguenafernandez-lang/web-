@@ -198,6 +198,9 @@ button, .btn, summary { -webkit-user-select: none; user-select: none; }
 .gallery-item.span-d2 { grid-column: span 2; aspect-ratio: auto; }
 .gallery-item.span-d3 { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
 .gallery-3 .gallery-item { aspect-ratio: 4 / 5; }
+.gallery-4 { grid-template-columns: repeat(4, 1fr); }
+.sport-block + .sport-block { padding-top: 0; }
+#fallas .gallery, #conciertos .gallery { margin-bottom: 0; }
 @media (max-width: 900px) {
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .gallery-item.span-d2, .gallery-item.span-d3 { grid-column: auto; aspect-ratio: 4 / 5; }

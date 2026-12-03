@@ -71,46 +71,92 @@ def asset(p):
 
 
 # ---------------------------------------------------------------- IMÁGENES
-# (archivo original en originales/, nombre de salida, alt castellano, alt valencià)
-SPORT = [
-    ("foto-carrusel-3.webp", "deporte/futbolistas-celebracion", "Dos futbolistas celebrando juntos tras un partido", "Dos futbolistes celebrant junts després d'un partit"),
-    ("galeria3.webp", "deporte/baloncesto-lanzamiento", "Lanzamiento a canasta en un partido de baloncesto femenino", "Llançament a cistella en un partit de bàsquet femení"),
-    ("galeria10.webp", "deporte/entrenador-banda", "Entrenador dando instrucciones desde la banda, en blanco y negro", "Entrenador donant instruccions des de la banda, en blanc i negre"),
-    ("foto-carrusel-2.webp", "deporte/jugadora-valencia-basket", "Jugadora de Valencia Basket en la pista", "Jugadora del València Basket a la pista"),
-    ("galeria2.webp", "deporte/duelo-futbol", "Duelo por el balón en un partido de fútbol", "Duel per la pilota en un partit de futbol"),
-    ("galeria5.webp", "deporte/esgrima-accion", "Esgrimista en plena acción durante un asalto", "Esgrimista en plena acció durant un assalt"),
-    ("galeria18.webp", "deporte/jugadora-baloncesto-retrato", "Retrato de una jugadora de baloncesto en la pista", "Retrat d'una jugadora de bàsquet a la pista"),
-    ("foto-carrusel-1.webp", "deporte/jugador-retrato", "Retrato de perfil de un jugador joven", "Retrat de perfil d'un jugador jove"),
-    ("galeria9.webp", "deporte/esgrima-combate", "Combate de esgrima en un pabellón", "Combat d'esgrima en un pavelló"),
-    ("galeria12.webp", "deporte/estadio-blanco-negro", "Estadio iluminado, en blanco y negro", "Estadi il·luminat, en blanc i negre"),
-    ("galeria6.webp", "deporte/mascota-baloncesto", "Mascota animando al público en un partido de baloncesto", "Mascota animant el públic en un partit de bàsquet"),
+# (archivo en originales/, nombre de salida, alt castellano, alt valencià)
+B = "portfolio/deportes/basket/"
+F = "portfolio/deportes/futbol/"
+C = "portfolio/deportes/castells/"
+BASKET = [
+    (B + "B14A2714.jpg", "deporte/basket-jugadora-11", "Jugadora de Valencia Basket concentrada en la pista", "Jugadora del València Basket concentrada a la pista"),
+    (B + "B14A3443-2.jpg", "deporte/basket-tiro-libre", "Lanzamiento de tiro libre en un partido de Valencia Basket", "Llançament de tir lliure en un partit del València Basket"),
+    (B + "B14A2629.jpg", "deporte/basket-aficion", "Afición animando con bufandas en la grada, en blanco y negro", "Afició animant amb bufandes a la grada, en blanc i negre"),
+    (B + "B14A4212.jpg", "deporte/basket-bandeja", "Jugadora lanzando a canasta con el brazo extendido", "Jugadora llançant a cistella amb el braç estés"),
+    (B + "B14A0122.jpg", "deporte/basket-pina", "Equipo haciendo piña en la pista antes del partido", "Equip fent pinya a la pista abans del partit"),
+    (B + "B14A2451.jpg", "deporte/basket-mirada", "Jugadora de Valencia Basket siguiendo el juego", "Jugadora del València Basket seguint el joc"),
+    (B + "B14A4204.jpg", "deporte/basket-entrada", "Entrada a canasta entre dos defensoras", "Entrada a cistella entre dues defenses"),
+    (B + "B14A4130.jpg", "deporte/basket-mascota", "Mascota de Valencia Basket animando al público", "Mascota del València Basket animant el públic"),
 ]
+FUTBOL = [
+    (F + "B14A4732-2.jpg", "deporte/futbol-plantilla", "Foto de plantilla del Paterna antes del partido", "Foto de plantilla del Paterna abans del partit"),
+    (F + "posts paterna-01.jpg", "deporte/futbol-duelo", "Duelo por el balón en un partido del Paterna", "Duel per la pilota en un partit del Paterna"),
+    (F + "B14A9787.jpg", "deporte/futbol-entrenador", "Entrenador dando instrucciones desde la banda, en blanco y negro", "Entrenador donant instruccions des de la banda, en blanc i negre"),
+    (F + "B14A0091-2.jpg", "deporte/futbol-celebracion", "Jugadores del Paterna celebrando sobre el césped", "Jugadors del Paterna celebrant sobre la gespa"),
+    (F + "B14A9617.jpg", "deporte/futbol-perfil", "Jugador del Paterna de perfil, a la espera de la jugada", "Jugador del Paterna de perfil, a l'espera de la jugada"),
+    (F + "posts paterna-05.jpg", "deporte/futbol-abrazo-gol", "Dos jugadores se abrazan para celebrar un gol", "Dos jugadors s'abracen per a celebrar un gol"),
+    (F + "B14A1654.jpg", "deporte/futbol-cantera-grada", "Grada llena de jugadores de la cantera animando", "Grada plena de jugadors de la pedrera animant"),
+    (F + "B14A4717.jpg", "deporte/futbol-bengala", "Bengala de humo en la grada, en blanco y negro", "Bengala de fum a la grada, en blanc i negre"),
+    (F + "B14A6424.jpg", "deporte/futbol-companeros", "Dos jugadores del Paterna sonriendo tras el partido", "Dos jugadors del Paterna somrient després del partit"),
+    (F + "B14A7396.JPG", "deporte/futbol-cantera-partido", "Jugadores disputando un balón en un partido de cantera", "Jugadors disputant una pilota en un partit de pedrera"),
+    (F + "POST PATERNA-06.jpg", "deporte/futbol-control", "Jugador controlando el balón en el entrenamiento", "Jugador controlant la pilota a l'entrenament"),
+    (F + "B14A4738.jpg", "deporte/futbol-luz-grada", "Rayos de luz sobre la grada, en blanco y negro", "Raigs de llum sobre la grada, en blanc i negre"),
+    (F + "B14A9548-4.jpg", "deporte/futbol-formacion", "Equipo alineado en el campo antes del pitido inicial", "Equip alineat al camp abans del xiulet inicial"),
+    (F + "posts paterna-02.jpg", "deporte/futbol-retrato-joven", "Retrato de un jugador joven con chaqueta verde", "Retrat d'un jugador jove amb jaqueta verda"),
+    (F + "B14A1182.jpg", "deporte/futbol-salida-campo", "Salida al campo del equipo junto a niños de la cantera", "Eixida al camp de l'equip amb xiquets de la pedrera"),
+]
+CASTELLS = [
+    (C + "B14A4219.JPG", "deporte/castells-pinya", "La pinya de una colla sosteniendo el castillo", "La pinya d'una colla sostenint el castell"),
+    (C + "B14A4464-3.JPG", "deporte/castells-torre", "Castillo humano completo bajo los focos del pabellón", "Castell complet sota els focus del pavelló"),
+    (C + "B14A4292.JPG", "deporte/castells-enxaneta", "La enxaneta corona el castillo levantando la mano", "L'enxaneta corona el castell alçant la mà"),
+    (C + "B14A4300.JPG", "deporte/castells-brazos-alto", "Colla celebrando con los brazos en alto", "Colla celebrant amb els braços en alt"),
+    (C + "B14A4280.JPG", "deporte/castells-abrazo", "Castelleras abrazándose tras completar el castillo", "Castelleres abraçant-se després de completar el castell"),
+    (C + "B14A4432.JPG", "deporte/castells-tronco", "Castellers subiendo por el tronco del castillo", "Castellers pujant pel tronc del castell"),
+    (C + "B14A4303.JPG", "deporte/castells-emocion", "Castellers emocionados abrazándose", "Castellers emocionats abraçant-se"),
+    (C + "B14A4289.JPG", "deporte/castells-pañuelo", "Casteller con pañuelo rojo en plena pinya", "Casteller amb mocador roig en plena pinya"),
+    (C + "B14A4402-3.JPG", "deporte/castells-levantan", "Castellers levantando a un compañero para celebrar", "Castellers alçant un company per a celebrar"),
+    (C + "IMG_6179.JPG", "deporte/castells-trepa", "Castellera trepando entre sus compañeros", "Castellera enfilant-se entre els seus companys"),
+    (C + "B14A4429-3.JPG", "deporte/castells-concurso", "Colla celebrando un castillo en el concurso", "Colla celebrant un castell al concurs"),
+]
+SPORT = BASKET + FUTBOL + CASTELLS
+W = "portfolio/bodas/"
 WEDDING = [
-    ("_MG_1349.jpg", "bodas/finca-mediterranea", "Finca mediterránea donde se celebró la boda", "Finca mediterrània on es va celebrar el casament"),
-    ("B14A5701.jpg", "bodas/ceremonia-arco", "Ceremonia civil bajo un arco con vegetación", "Cerimònia civil sota un arc amb vegetació"),
-    ("B14A4789.jpg", "bodas/invitada-perfil", "Invitada de perfil durante la ceremonia", "Convidada de perfil durant la cerimònia"),
-    ("B14A4940.jpg", "bodas/novio-emocionado", "El novio sonríe emocionado durante la ceremonia", "El nuvi somriu emocionat durant la cerimònia"),
-    ("B14A5172-Topaz-Sharpen-Auto.jpg", "bodas/nino-alianzas", "Un niño entrega las alianzas a los novios", "Un xiquet entrega les aliances als nuvis"),
-    ("B14A5283.jpg", "bodas/intercambio-alianzas", "Intercambio de alianzas", "Intercanvi d'aliances"),
-    ("_MG_1431.jpg", "bodas/momento-ceremonia", "Momento emotivo de la ceremonia en el porche", "Moment emotiu de la cerimònia al porxo"),
-    ("B14A6147.jpg", "bodas/novios-jardin-velo", "Los novios en el jardín con el velo extendido", "Els nuvis al jardí amb el vel estés"),
-    ("B14A6440.jpg", "bodas/novia-velo-largo", "La novia de espaldas con un velo largo frente a la casa", "La núvia d'esquena amb un vel llarg davant de la casa"),
-    ("B14A6346.jpg", "bodas/ramo-anillo", "Detalle del ramo de novia y el anillo", "Detall del ram de núvia i l'anell"),
-    ("B14A6710.jpg", "bodas/llegada-coctel", "Los novios llegan al cóctel entre los invitados", "Els nuvis arriben al còctel entre els convidats"),
-    ("_MG_2568.jpg", "bodas/novia-baila-velo", "La novia baila con el velo en el cóctel", "La núvia balla amb el vel al còctel"),
-    ("_MG_2703.jpg", "bodas/novia-saluda-jardin", "La novia saluda con el brazo en alto en el jardín", "La núvia saluda amb el braç en alt al jardí"),
-    ("B14A7368.jpg", "bodas/entrada-banquete", "La novia levanta el ramo al entrar al banquete", "La núvia alça el ram en entrar al banquet"),
-    ("_MG_2838.jpg", "bodas/servilletas-banquete", "Invitados agitando servilletas en el banquete", "Convidats agitant tovallons al banquet"),
-    ("B14A8126.jpg", "bodas/novia-riendo-fiesta", "La novia ríe durante la fiesta", "La núvia riu durant la festa"),
-    ("B14A8131.jpg", "bodas/abrazo-fiesta", "Abrazo de la novia con un invitado en la fiesta", "Abraçada de la núvia amb un convidat a la festa"),
-    ("B14A8281.jpg", "bodas/novia-amiga-atardecer", "La novia abraza a una amiga al atardecer", "La núvia abraça una amiga a la posta de sol"),
-    ("B14A8205.jpg", "bodas/novia-bailando-bn", "La novia bailando en la pista, en blanco y negro", "La núvia ballant a la pista, en blanc i negre"),
-    ("_MG_2356.jpg", "bodas/novia-cielo-azul", "La novia levanta el brazo contra el cielo azul", "La núvia alça el braç contra el cel blau"),
+    (W + "IMG_7970.JPG", "bodas/ninos-sillas", "Dos niños jugando entre las sillas antes de la ceremonia", "Dos xiquets jugant entre les cadires abans de la cerimònia"),
+    (W + "IMG_7966.JPG", "bodas/invitados-ceremonia", "Invitados emocionados durante la ceremonia", "Convidats emocionats durant la cerimònia"),
+    (W + "IMG_7965.JPG", "bodas/novio-espera", "El novio espera sonriente bajo el arco", "El nuvi espera somrient sota l'arc"),
+    (W + "IMG_7968.JPG", "bodas/novio-entrada", "El novio camina acompañado hacia la ceremonia", "El nuvi camina acompanyat cap a la cerimònia"),
+    (W + "IMG_7967.JPG", "bodas/nino-alianzas", "Un niño acerca las alianzas a los novios", "Un xiquet acosta les aliances als nuvis"),
+    (W + "IMG_7972.JPG", "bodas/novios-salida", "Los novios salen de la ceremonia entre los invitados", "Els nuvis ixen de la cerimònia entre els convidats"),
+    (W + "IMG_7974.JPG", "bodas/lluvia-petalos", "Lluvia de pétalos a la salida de los novios", "Pluja de pètals a l'eixida dels nuvis"),
+    (W + "IMG_7962.JPG", "bodas/banquete-risas", "Invitados riendo durante el banquete", "Convidats rient durant el banquet"),
+    (W + "IMG_7960.JPG", "bodas/brindis-novio", "El novio brinda de pie en el banquete", "El nuvi brinda dempeus al banquet"),
+    (W + "IMG_7961.JPG", "bodas/ramo-en-alto", "La novia levanta el ramo al entrar al banquete", "La núvia alça el ram en entrar al banquet"),
+    (W + "IMG_7964.JPG", "bodas/servilletas", "Invitados agitando servilletas en el banquete", "Convidats agitant tovallons al banquet"),
+    (W + "IMG_7958.JPG", "bodas/novia-entre-mesas", "La novia recorre las mesas entre aplausos", "La núvia recorre les taules entre aplaudiments"),
+    (W + "IMG_7959.JPG", "bodas/novia-baila-puerta", "La novia baila al pasar por la puerta del salón", "La núvia balla en passar per la porta del saló"),
+    (W + "IMG_7981.JPG", "bodas/novia-amigas", "La novia baila rodeada de amigas", "La núvia balla envoltada d'amigues"),
+    (W + "IMG_7980.JPG", "bodas/baile-bn", "La novia baila con el brazo en alto, en blanco y negro", "La núvia balla amb el braç en alt, en blanc i negre"),
+    (W + "IMG_7978.JPG", "bodas/invitados-bailan", "Invitados bailando en la fiesta", "Convidats ballant a la festa"),
+    (W + "IMG_7969.JPG", "bodas/invitado-pista", "Un invitado baila con energía en la pista", "Un convidat balla amb energia a la pista"),
+    (W + "IMG_7979.JPG", "bodas/charla-ventana", "Una charla tranquila junto a la ventana", "Una xarrada tranquil·la al costat de la finestra"),
+    (W + "IMG_7977.JPG", "bodas/neon", "El letrero de neón de los novios durante la fiesta", "El rètol de neó dels nuvis durant la festa"),
+    (W + "IMG_7976.JPG", "bodas/billar", "Partida de billar durante la fiesta", "Partida de billar durant la festa"),
 ]
+K = "portfolio/conciertos/"
 EVENTS = [
-    ("galeria11.webp", "eventos/concierto-directo", "Concierto en directo con luz de escenario", "Concert en directe amb llum d'escenari"),
-    ("galeria4.webp", "eventos/bateria-directo", "Batería tocando en directo, en blanco y negro", "Bateria tocant en directe, en blanc i negre"),
-    ("galeria20.webp", "eventos/artista-humo", "Artista entre humo durante un concierto", "Artista entre fum durant un concert"),
+    (K + "12.1.png", "eventos/concierto-guitarra-bateria", "Guitarrista y batería en directo con luz verde", "Guitarrista i bateria en directe amb llum verda"),
+    (K + "11.1.jpg", "eventos/concierto-cantante-focos", "Cantante bajo los focos durante un concierto", "Cantant sota els focus durant un concert"),
+    (K + "21.jpg", "eventos/concierto-cantante-guitarra", "Cantante con guitarra frente al micrófono", "Cantant amb guitarra davant del micròfon"),
+    (K + "9.1.png", "eventos/concierto-bateria-bn", "Batería tocando en directo, en blanco y negro", "Bateria tocant en directe, en blanc i negre"),
+    (K + "24.jpg", "eventos/concierto-brazo-alto", "Cantante con el brazo en alto en el escenario", "Cantant amb el braç en alt a l'escenari"),
+    (K + "2.jpg", "eventos/concierto-guitarrista", "Guitarrista en penumbra durante el directo", "Guitarrista en penombra durant el directe"),
+    (K + "15.jpg", "eventos/concierto-grupo", "Retrato del grupo después del concierto", "Retrat del grup després del concert"),
+]
+L = "portfolio/fallas/"
+FALLAS = [
+    (L + "B14A8974.jpg", "fallas/abrazo-comision", "La fallera mayor abrazada por las mujeres de su comisión", "La fallera major abraçada per les dones de la seua comissió"),
+    (L + "B14A8941.jpg", "fallas/proclamacion-casal", "Proclamación de la fallera mayor en el casal", "Proclamació de la fallera major al casal"),
+    (L + "B14A8985.jpg", "fallas/recuerdo", "La fallera mayor recibe un recuerdo de la comisión", "La fallera major rep un record de la comissió"),
+    (L + "B14A9067.jpg", "fallas/infantiles", "La fallera mayor con dos falleros infantiles", "La fallera major amb dos fallers infantils"),
+    (L + "B14A9144.jpg", "fallas/dedicatoria", "Aplausos mientras la fallera mayor lee una dedicatoria", "Aplaudiments mentre la fallera major llig una dedicatòria"),
+    (L + "B14A9158.jpg", "fallas/regalo", "Una amiga entrega un regalo a la fallera mayor", "Una amiga entrega un regal a la fallera major"),
 ]
 CLIENTS = [
     ("client1.webp", "clientes/save-the-children", "Save the Children"),
@@ -131,7 +177,7 @@ def sips_dims(p):
 
 def process_images():
     os.makedirs(os.path.join(ROOT, "img"), exist_ok=True)
-    for src, slug, *_ in SPORT + WEDDING + EVENTS:
+    for src, slug, *_ in SPORT + WEDDING + EVENTS + FALLAS:
         s = os.path.join(ROOT, "originales", src)
         w, _h = sips_dims(s)
         for target in WIDTHS:
@@ -179,12 +225,13 @@ def img_tag(item, sizes="(max-width: 700px) 100vw, 50vw", eager=False, cls=""):
             f'alt="{e(T(alt_es, alt_va))}" {load}{c}>')
 
 
-def gallery(items, name, cls="gallery"):
+def gallery(items, name, cls="gallery", cols=3):
     """Rejilla regular. La primera foto se agranda lo justo para que ninguna fila quede a medias
     (3 columnas en ordenador, 2 en móvil)."""
     n = len(items)
-    cols = 3
     first = []
+    if cols == 4:
+        cls += " gallery-4"
     if n % cols == 2:
         first.append("span-d2")
     elif n % cols == 1 and n > 1:
@@ -471,11 +518,11 @@ def find(lst, slug_part):
 
 
 def page_home():
-    hero_l = find(SPORT, "jugadora-valencia-basket")
-    hero_r = find(WEDDING, "novios-jardin-velo")
-    selected = [find(SPORT, "duelo-futbol"), find(WEDDING, "novia-baila-velo"), find(SPORT, "baloncesto-lanzamiento"),
-                find(WEDDING, "intercambio-alianzas"), find(SPORT, "entrenador"), find(WEDDING, "novia-bailando-bn"),
-                find(EVENTS, "concierto"), find(SPORT, "esgrima-accion"), find(WEDDING, "novia-cielo-azul")]
+    hero_l = find(SPORT, "basket-jugadora-11")
+    hero_r = find(WEDDING, "lluvia-petalos")
+    selected = [find(WEDDING, "ramo-en-alto"), find(SPORT, "basket-tiro-libre"), find(SPORT, "castells-torre"),
+                find(SPORT, "futbol-entrenador"), find(EVENTS, "cantante-focos"), find(WEDDING, "baile-bn"),
+                find(SPORT, "futbol-duelo"), find(FALLAS, "abrazo-comision"), find(SPORT, "basket-bandeja")]
     faq = [
         (T("¿Cuánto cuesta una sesión?", "Quant costa una sessió?"),
          T("Depende del tipo de trabajo, la duración y la entrega. Cuéntame qué necesitas y en menos de 24 h te envío un presupuesto cerrado, sin compromiso.",
@@ -513,7 +560,7 @@ def page_home():
     <h2>{T("¿Qué quieres que fotografíe?", "Què vols que fotografie?")}</h2>
     <div class="services">
       <a class="service-card" href="{href("deporte")}">
-        {img_tag(find(SPORT, "futbolistas"), "(max-width: 800px) 100vw, 50vw")}
+        {img_tag(find(SPORT, "futbol-companeros"), "(max-width: 800px) 100vw, 50vw")}
         <div class="service-body">
           <h3>{T("Fotografía deportiva", "Fotografia esportiva")}</h3>
           <p>{T("Partidos, retratos de plantilla y contenido para redes y patrocinadores. Para clubes, deportistas y competiciones.",
@@ -522,7 +569,7 @@ def page_home():
         </div>
       </a>
       <a class="service-card" href="{href("eventos")}">
-        {img_tag(find(WEDDING, "novia-velo-largo"), "(max-width: 800px) 100vw, 50vw")}
+        {img_tag(find(WEDDING, "novios-salida"), "(max-width: 800px) 100vw, 50vw")}
         <div class="service-body">
           <h3>{T("Fotografía de eventos", "Fotografia d'esdeveniments")}</h3>
           <p>{T("Bodas, fallas, conciertos y fiestas. Fotografía natural y documental: la emoción real, sin poses forzadas.",
@@ -603,8 +650,8 @@ def page_deporte():
     ]
     faq = [
         (T("¿Qué deportes fotografías?", "Quins esports fotografies?"),
-         T("Baloncesto, fútbol, esgrima y mucho más. Me adapto a pista cubierta, campo abierto y condiciones de poca luz.",
-           "Bàsquet, futbol, esgrima i molt més. M'adapte a pista coberta, camp obert i condicions de poca llum.")),
+         T("Baloncesto, fútbol, castells y mucho más. Me adapto a pista cubierta, campo abierto y condiciones de poca luz.",
+           "Bàsquet, futbol, castells i molt més. M'adapte a pista coberta, camp obert i condicions de poca llum.")),
         (T("¿Cuánto tardas en entregar las fotos de un partido?", "Quant tardes a lliurar les fotos d'un partit?"),
          T("La galería completa suele estar en 1–2 semanas. Si necesitas fotos rápidas para redes después del partido, lo incluimos en la propuesta.",
            "La galeria completa sol estar en 1–2 setmanes. Si necessites fotos ràpides per a xarxes després del partit, ho incloem en la proposta.")),
@@ -615,11 +662,29 @@ def page_deporte():
          T("Sí, para clubes que necesitan cobertura recurrente preparo una propuesta por temporada o por número de partidos.",
            "Sí, per a clubs que necessiten cobertura recurrent prepare una proposta per temporada o per nombre de partits.")),
     ]
+    chips = "".join(f'<a href="#{a}">{t}</a>' for a, t in (
+        ("baloncesto", T("Baloncesto", "Bàsquet")), ("futbol", T("Fútbol", "Futbol")), ("castells", "Castells")))
     gal = f'''
-<section class="section">
+<div class="wrap"><nav class="chips" aria-label="{T("Deportes", "Esports")}">{chips}</nav></div>
+<section class="section sport-block" id="baloncesto">
   <div class="wrap">
-    <h2>{T("Baloncesto, fútbol, esgrima y más", "Bàsquet, futbol, esgrima i més")}</h2>
-    {gallery(SPORT, "deporte")}
+    <h2>{T("Baloncesto", "Bàsquet")}</h2>
+    <p class="lead narrow-text">{T("Partidos de Liga Endesa con Valencia Basket: la tensión del tiro libre, la grada y lo que pasa fuera de cámara.", "Partits de Lliga Endesa amb el València Basket: la tensió del tir lliure, la grada i el que passa fora de càmera.")}</p>
+    {gallery(BASKET, "baloncesto", cols=4)}
+  </div>
+</section>
+<section class="section sport-block" id="futbol">
+  <div class="wrap">
+    <h2>{T("Fútbol", "Futbol")}</h2>
+    <p class="lead narrow-text">{T("Temporada con el Paterna: plantilla, partidos, cantera y la afición. Contenido pensado para las redes del club.", "Temporada amb el Paterna: plantilla, partits, pedrera i afició. Contingut pensat per a les xarxes del club.")}</p>
+    {gallery(FUTBOL, "futbol")}
+  </div>
+</section>
+<section class="section sport-block" id="castells">
+  <div class="wrap">
+    <h2>Castells</h2>
+    <p class="lead narrow-text">{T("Concurso de castells: la fuerza de la pinya, la subida y la emoción de coronar.", "Concurs de castells: la força de la pinya, la pujada i l'emoció de coronar.")}</p>
+    {gallery(CASTELLS, "castells")}
   </div>
 </section>'''
     return service_page(
@@ -627,7 +692,7 @@ def page_deporte():
         T("Fotógrafo deportivo en Valencia", "Fotògraf esportiu a València"),
         T("Fotografía para clubes, deportistas y competiciones: la acción, la tensión y la celebración, contadas con fotos que dan ganas de compartir.",
           "Fotografia per a clubs, esportistes i competicions: l'acció, la tensió i la celebració, contades amb fotos que fan ganes de compartir."),
-        find(SPORT, "futbolistas"), audiences, gal, faq,
+        find(SPORT, "futbol-salida-campo"), audiences, gal, faq,
         T("Fotógrafo deportivo en Valencia · Clubes y deportistas · Álvaro Bàguena", "Fotògraf esportiu a València · Clubs i esportistes · Álvaro Bàguena"),
         T("Fotógrafo deportivo en Valencia para clubes, deportistas y competiciones. Partidos, retratos y contenido para redes y patrocinadores. Presupuesto en 24 h.",
           "Fotògraf esportiu a València per a clubs, esportistes i competicions. Partits, retrats i contingut per a xarxes i patrocinadors. Pressupost en 24 h."),
@@ -672,7 +737,7 @@ def page_eventos():
   </div>
 </section>
 <section class="section" id="fallas">
-  <div class="wrap feature">
+  <div class="wrap">
     <div>
       <h2>{T("Fotógrafo de fallas en Valencia", "Fotògraf de falles a València")}</h2>
       <p class="lead">{T("La pólvora, el monumento, la ofrenda y la emoción de la cremà. Fotos para que la comisión recuerde su año fallero y tenga material para el llibret y las redes.",
@@ -682,14 +747,17 @@ def page_eventos():
         <li>{T("Fotos para el llibret y las redes de la falla", "Fotos per al llibret i les xarxes de la falla")}</li>
         <li>{T("Retratos de falleras, falleros y comisión", "Retrats de falleres, fallers i comissió")}</li>
       </ul>
-      <a class="btn btn-primary btn-lg" href="{href("contacto")}?servicio=fallas">{T("Pedir presupuesto para mi falla", "Demanar pressupost per a la meua falla")}</a>
     </div>
+    {gallery(FALLAS, "fallas")}
+    <a class="btn btn-primary btn-lg" href="{href("contacto")}?servicio=fallas">{T("Pedir presupuesto para mi falla", "Demanar pressupost per a la meua falla")}</a>
   </div>
 </section>
 <section class="section" id="conciertos">
   <div class="wrap">
     <h2>{T("Fotografía de conciertos", "Fotografia de concerts")}</h2>
-    {gallery(EVENTS, "conciertos", "gallery gallery-3")}
+    <p class="lead narrow-text">{T("Directos en sala con la luz que haya: el gesto del cantante, el golpe de la batería y el grupo después del bolo.", "Directes en sala amb la llum que hi haja: el gest del cantant, el colp de la bateria i el grup després del bolo.")}</p>
+    {gallery(EVENTS, "conciertos")}
+    <a class="btn btn-primary btn-lg" href="{href("contacto")}?servicio=concierto">{T("Pedir presupuesto para un concierto", "Demanar pressupost per a un concert")}</a>
   </div>
 </section>
 <section class="section" id="fiestas">
