@@ -1,6 +1,4 @@
-originales/
+node_modules/
+.cache/
 .DS_Store
-__pycache__/
-.claude/
-.impeccable/
-.taste-skill/
+originales-marca/

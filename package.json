@@ -1,0 +1,19 @@
+{
+  "name": "web-alvaro-baguena",
+  "private": true,
+  "type": "module",
+  "description": "Web de fotografía de Álvaro Bàguena (generador estático propio)",
+  "scripts": {
+    "imagenes": "node scripts/imagenes.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.5"
+  }
+}

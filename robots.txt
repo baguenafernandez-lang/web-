@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://baguenafernandez-lang.github.io/web-/sitemap.xml
